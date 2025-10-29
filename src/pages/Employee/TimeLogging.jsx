@@ -1,0 +1,12 @@
+const TimeLogging = () => {
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h1 className="text-3xl font-bold text-dark-800 mb-4">Time Logging</h1>
+      <div className="card">
+        <p className="text-dark-600">Time logging features coming soon...</p>
+      </div>
+    </div>
+  );
+};
+
+export default TimeLogging;
