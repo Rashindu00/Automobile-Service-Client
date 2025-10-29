@@ -72,6 +72,41 @@ const Navbar = () => {
                 </Link>
               </>
             )}
+
+            {user?.role === 'admin' && (
+              <>
+                <Link
+                  to="/admin/users"
+                  className="px-3 py-2 rounded-lg text-dark-600 hover:bg-primary-50 hover:text-primary-600 transition-colors"
+                >
+                  Users
+                </Link>
+                <Link
+                  to="/admin/services"
+                  className="px-3 py-2 rounded-lg text-dark-600 hover:bg-primary-50 hover:text-primary-600 transition-colors"
+                >
+                  Assignments
+                </Link>
+                <Link
+                  to="/admin/appointments"
+                  className="px-3 py-2 rounded-lg text-dark-600 hover:bg-primary-50 hover:text-primary-600 transition-colors"
+                >
+                  Appointments
+                </Link>
+                <Link
+                  to="/admin/modifications"
+                  className="px-3 py-2 rounded-lg text-dark-600 hover:bg-primary-50 hover:text-primary-600 transition-colors"
+                >
+                  Modifications
+                </Link>
+                <Link
+                  to="/admin/analytics"
+                  className="px-3 py-2 rounded-lg text-dark-600 hover:bg-primary-50 hover:text-primary-600 transition-colors"
+                >
+                  Analytics
+                </Link>
+              </>
+            )}
           </div>
 
           {/* User Menu */}

@@ -1,6 +1,8 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { useAuthStore } from './store/authStore';
+import { useEffect } from 'react';
+import socketService from './services/socket';
 
 // Pages
 import Login from './pages/Auth/Login';
@@ -12,6 +14,12 @@ import ServiceList from './pages/Customer/ServiceList';
 import AppointmentBooking from './pages/Customer/AppointmentBooking';
 import ModificationRequest from './pages/Customer/ModificationRequest';
 import TimeLogging from './pages/Employee/TimeLogging';
+import AdminDashboard from './pages/Admin/Dashboard';
+import UserManagement from './pages/Admin/UserManagement';
+import ServiceAssignment from './pages/Admin/ServiceAssignment';
+import Analytics from './pages/Admin/Analytics';
+import Appointments from './pages/Admin/Appointments';
+import AdminModifications from './pages/Admin/Modifications';
 import Landing from './pages/Landing';
 
 // Components
@@ -20,6 +28,20 @@ import Navbar from './components/Navbar';
 
 function App() {
   const { user } = useAuthStore();
+
+  // Initialize Socket.io connection when user logs in
+  useEffect(() => {
+    if (user) {
+      socketService.connect(user.id, user.role);
+    } else {
+      socketService.disconnect();
+    }
+
+    // Cleanup on unmount
+    return () => {
+      socketService.disconnect();
+    };
+  }, [user]);
 
   return (
     <Router>
@@ -96,6 +118,38 @@ function App() {
           <Route path="/employee/time-logging" element={
             <ProtectedRoute role="employee">
               <TimeLogging />
+            </ProtectedRoute>
+          } />
+
+          {/* Admin Routes */}
+          <Route path="/admin/dashboard" element={
+            <ProtectedRoute role="admin">
+              <AdminDashboard />
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/users" element={
+            <ProtectedRoute role="admin">
+              <UserManagement />
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/services" element={
+            <ProtectedRoute role="admin">
+              <ServiceAssignment />
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/appointments" element={
+            <ProtectedRoute role="admin">
+              <Appointments />
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/modifications" element={
+            <ProtectedRoute role="admin">
+              <AdminModifications />
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/analytics" element={
+            <ProtectedRoute role="admin">
+              <Analytics />
             </ProtectedRoute>
           } />
 
